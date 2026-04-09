@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpilitros Riki | Los mejores yogures</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+        }
+
+        .image-container {
+            height: 300px;
+            overflow: hidden;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 1rem;
+        }
+
+        /* Notificación de copiado */
+        #copy-toast {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        #btn-back-to-top {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Notificación emergente -->
+    <div id="copy-toast">¡Nombre del producto copiado!</div>
+
+    <!-- Header / Navegación -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-pink-500 p-2 rounded-lg">
+                    <i class="fas fa-glass-whiskey text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold text-pink-900 tracking-tight">Alpilitros <span class="text-pink-500">Riki</span></span>
+            </div>
+            <a href="#productos" class="hidden md:block bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-full font-semibold transition duration-300">
+                Ver Productos
+            </a>
+        </nav>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="gradient-bg py-16 md:py-24 border-b border-pink-100">
+        <div class="container mx-auto px-6 text-center">
+            <!-- Titular actualizado según la solicitud del usuario -->
+            <h1 class="text-4xl md:text-6xl font-bold text-pink-900 mb-6">El tamaño sí importa cuando se trata de Alpinito.</h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                Disfruta de nuestros deliciosos Alpilitros. Frescura y calidad garantizada en cada sorbo. ¡Pide el tuyo ahora!
+            </p>
+            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4">
+                <a href="#productos" class="bg-pink-500 hover:bg-pink-600 text-white px-10 py-4 rounded-xl text-lg font-bold shadow-lg transition duration-300">
+                    Hacer pedido ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Productos -->
+    <section id="productos" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nuestros Productos Disponibles</h2>
+                <div class="h-1 w-20 bg-pink-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl mx-auto">
+                
+                <!-- Producto 1: ALPILITRO 1LT MORA -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+                    <div class="image-container relative">
+                        <span class="absolute top-4 left-4 z-10 bg-pink-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase shadow-sm">Popular</span>
+                        <img src="https://i.revistapym.com.co/cms/2023/12/11165953/56.jpg?w=903&d=1.5" alt="ALPILITRO 1LT MORA">
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2 uppercase">ALPILITRO 1LT MORA</h3>
+                        <p class="text-gray-500 mb-6">La medida perfecta con el delicioso e intenso sabor a mora que tanto te gusta.</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="text-3xl font-bold text-pink-600">$40.000</span>
+                            <button onclick="comprar('ALPILITRO 1LT MORA', '40.000')" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-2xl flex items-center space-x-2 transition duration-300 shadow-md">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                                <span class="font-bold">Comprar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 2: ALPILITRO 1LT FRESA -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+                    <div class="image-container relative">
+                        <span class="absolute top-4 left-4 z-10 bg-rose-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase shadow-sm">Clásico</span>
+                        <img src="https://www.vanguardia.com/resizer/v2/portada-41821277820230418144918jpg-EPNCZ2OARBAAZHSD45X4XW2QDY.jpg?auth=f4b6d0552476f21ac154a9319787077c97991050aaffdc19f9c5f87989356111&smart=true&width=1200&height=800&quality=70" alt="ALPILITRO 1LT FRESA">
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2 uppercase">ALPILITRO 1LT FRESA</h3>
+                        <p class="text-gray-500 mb-6">El clásico sabor de fresa que todos aman, ahora en nuestra presentación de 1 litro.</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="text-3xl font-bold text-pink-600">$40.000</span>
+                            <button onclick="comprar('ALPILITRO 1LT FRESA', '40.000')" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-2xl flex items-center space-x-2 transition duration-300 shadow-md">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                                <span class="font-bold">Comprar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 3: ALPILITRO 1LT MELOCOTON -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+                    <div class="image-container relative">
+                        <span class="absolute top-4 left-4 z-10 bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase shadow-sm">Premium</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgselKMt_Dd7_TLeXnm6Oa7CEP3YKaMPotQg&s" alt="ALPILITRO 1LT MELOCOTON">
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2 uppercase">ALPILITRO 1LT MELOCOTON</h3>
+                        <p class="text-gray-500 mb-6">Nuestra selección más exclusiva con tapa dorada para los paladares más exigentes.</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="text-3xl font-bold text-pink-600">$40.000</span>
+                            <button onclick="comprar('ALPILITRO 1LT MELOCOTON', '40.000')" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-2xl flex items-center space-x-2 transition duration-300 shadow-md">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                                <span class="font-bold">Comprar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Botón para retroceder al inicio -->
+    <button id="btn-back-to-top" class="bg-pink-500 hover:bg-pink-600 text-white w-12 h-12 rounded-full shadow-2xl transition duration-300 flex items-center justify-center focus:outline-none">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Pie de página -->
+    <footer class="bg-pink-900 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold mb-4 text-pink-200">Alpilitros Riki</h2>
+            <p class="text-pink-300 mb-8">Deleita tu paladar con los mejores sabores</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <!-- Enlace de Facebook -->
+                <a href="https://www.facebook.com/share/1GGRVMeaWs/?mibextid=wwXIfr" target="_blank" class="text-pink-300 hover:text-white transition transform hover:scale-110">
+                    <i class="fab fa-facebook-f text-2xl"></i>
+                </a>
+                <!-- Enlace de Instagram -->
+                <a href="https://www.instagram.com/caselles.17?igsh=bnZ1YWplaHlyOTNn&utm_source=qr" target="_blank" class="text-pink-300 hover:text-white transition transform hover:scale-110">
+                    <i class="fab fa-instagram text-2xl"></i>
+                </a>
+            </div>
+            <div class="border-t border-pink-800 pt-8">
+                <p class="text-sm text-pink-400">&copy; 2026 Alpilitros Riki. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Input oculto necesario para el copiado compatible -->
+    <input type="text" id="copy-helper" style="position: absolute; left: -9999px;">
+
+    <script>
+        /**
+         * Función para comprar por WhatsApp
+         */
+        function comprar(producto, precio) {
+            // Lógica de copiado
+            const copyHelper = document.getElementById('copy-helper');
+            copyHelper.value = producto;
+            copyHelper.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast(`¡${producto} copiado!`);
+            } catch (err) {
+                console.error('Error al copiar:', err);
+            }
+
+            // Redirección a WhatsApp
+            const baseUrl = "https://wa.link/e49we7";
+            const mensaje = `Hola Alpilitros Riki! 👋 Me gustaría comprar el producto: ${producto} por un valor de $${precio}.`;
+            const encodedMsg = encodeURIComponent(mensaje);
+            
+            setTimeout(() => {
+                window.open(`${baseUrl}?text=${encodedMsg}`, '_blank');
+            }, 500);
+        }
+
+        // Mostrar notificación de copiado
+        function showToast(text) {
+            const toast = document.getElementById('copy-toast');
+            toast.innerText = text;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+
+        // Lógica para el botón de retroceder al inicio
+        const backToTopBtn = document.getElementById("btn-back-to-top");
+
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = "flex";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        };
+
+        backToTopBtn.addEventListener("click", function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
